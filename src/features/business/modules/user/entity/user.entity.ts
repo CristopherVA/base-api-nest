@@ -6,6 +6,7 @@ import {
   Index,
   JoinColumn,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   Relation,
   UpdateDateColumn,
@@ -42,7 +43,7 @@ export class User extends BaseEntity {
   identification: string;
 
   @Index()
-  @Column({ unique: true })
+  @Column({ nullable: true })
   email: string;
 
   @Column({ nullable: true })
@@ -57,9 +58,9 @@ export class User extends BaseEntity {
   @Column({ nullable: true })
   roleId: number;
 
+  @OneToOne(() => RoleEntity)
   @JoinColumn()
-  @OneToMany(() => RoleEntity, (role) => role.id)
-  role: Relation<RoleEntity[]>;
+  role: Relation<RoleEntity>;
 
   @CreateDateColumn()
   createdAt: Date;

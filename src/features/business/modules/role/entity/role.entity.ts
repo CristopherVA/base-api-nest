@@ -6,6 +6,7 @@ import {
   JoinColumn,
   ManyToOne,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -24,9 +25,6 @@ export class Role extends BaseEntity {
   @JoinColumn()
   @OneToMany(() => RoleView, (roleView) => roleView.role)
   roleViews: RoleView[];
-
-  @ManyToOne(() => User, (user) => user.role)
-  user: User;
 
   @CreateDateColumn()
   createdAt: Date;

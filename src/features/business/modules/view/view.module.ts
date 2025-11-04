@@ -9,6 +9,6 @@ import { RoleView } from '../role/entity/role-view.entity';
   imports: [TypeOrmModule.forFeature([View, RoleView])],
   controllers: [ViewController],
   providers: [ViewService],
-  exports: [ViewService],
+  exports: [ViewService, TypeOrmModule],
 })
 export class ViewModule {}

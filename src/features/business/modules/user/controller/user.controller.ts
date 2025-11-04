@@ -1,20 +1,23 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create.user.dto';
 import { UserService } from '../services/user.service';
 import { UpdateUserDto } from '../dto/update.user.dto';
+import { User } from '../entity/user.entity';
 
 @Controller('user')
 export class UserController {
   constructor(private userService: UserService) {}
 
   @Get()
-  getUsers(@Param('search') search?: string) {
-    return this.userService.getUsers({ where: { fullName: search } });
+  getUsers(@Param('payload') payload?: Partial<User>) {
+    return this.userService.getUsers();
   }
 
   @Get(':id')
-  getUserById(@Param('id') id: number) {
-    return this.userService.getUserById(id);
+  getUserById(@Param('id') id: string) {
+    console.log('Fetching user with ID:', id);
+
+    return this.userService.getUserById(Number(id));
   }
 
   @Post()

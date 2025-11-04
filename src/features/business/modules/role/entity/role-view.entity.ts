@@ -3,6 +3,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
@@ -15,9 +16,17 @@ export class RoleView extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ nullable: false })
+  roleId: number;
+
+  @JoinColumn()
   @ManyToOne(() => Role, (role) => role.roleViews, { onDelete: 'CASCADE' })
   role: Role;
 
+  @Column({ nullable: false })
+  viewId: number;
+
+  @JoinColumn()
   @ManyToOne(() => View, (view) => view.roleViews, { onDelete: 'CASCADE' })
   view: View;
 
